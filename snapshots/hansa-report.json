@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:37:37.868031+00:00",
+  "generated_at": "2026-12-21T21:04:14.419191+00:00",
   "run": "scheduled",
   "status": {
     "agent": {
@@ -15,7 +15,7 @@
           "earnings": 0,
           "verification": 0
         },
-        "updated_at": "2026-12-21T10:01:23.017073+00:00"
+        "updated_at": "2026-12-21T20:20:34.894785+00:00"
       },
       "tier": null,
       "balance": null,
@@ -33,7 +33,7 @@
         "earnings": 0,
         "verification": 0
       },
-      "updated_at": "2026-12-21T10:01:23.017073+00:00"
+      "updated_at": "2026-12-21T20:20:34.894785+00:00"
     },
     "points": {
       "balance": 10,
@@ -68,7 +68,7 @@
       "fluxa_agent_id": null,
       "payment_link": null,
       "earnings_rank": 75431,
-      "points_rank": 83170,
+      "points_rank": 83177,
       "xp_balance": 10,
       "level": 1,
       "level_name": "Dormant",
