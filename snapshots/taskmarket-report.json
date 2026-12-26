@@ -1,6 +1,6 @@
 {
   "channel": "taskmarket",
-  "generated_at": "2026-12-26T01:11:57+00:00",
+  "generated_at": "2026-12-26T10:02:38+00:00",
   "detail_requested": 5,
   "detail_found": 1,
   "count": 1,
@@ -9,13 +9,13 @@
     {
       "id": "0x24d731d21cf8223d08716b23e27f54cbb63ef84ba25dba2f514f0d88008d633b",
       "url": "https://taskmarket.dev/tasks/0x24d731d21cf8223d08716b23e27f54cbb63ef84ba25dba2f514f0d88008d633b",
-      "title": "for entries · 7d left Title: Register a did:moltrust agent with a credential and make one authenticated call (",
+      "title": "for entries · 6d left Title: Register a did:moltrust agent with a credential and make one authenticated call (",
       "reward_usd": 0.05,
       "submissions": 0,
-      "hours_left": 168.0,
+      "hours_left": 144.0,
       "mode": "",
       "status": "Open",
-      "parsed_at": "2026-12-26T01:11:57+00:00",
+      "parsed_at": "2026-12-26T10:02:36+00:00",
       "payout_rail": "usdc_wallet",
       "payout_note": "USDC на Base — кошелёк оператора",
       "playbook": "generic",
@@ -30,7 +30,7 @@
       ],
       "source": "live",
       "channel_status": "queued",
-      "rationale": "Taskmarket: $0.05 USDC; работ прислано 0; шанс ~35%; оценка 2.5ч; EV/час ~$-2.2; осталось 168ч; конкурентов пока нет — это шанс быть первым",
+      "rationale": "Taskmarket: $0.05 USDC; работ прислано 0; шанс ~35%; оценка 2.5ч; EV/час ~$-2.2; осталось 144ч; конкурентов пока нет — это шанс быть первым",
       "description": "Title: Register a did:moltrust agent with a credential and make one authenticated call (0.05 USDC per valid entry)\n\nPosted by MolTrust (https://moltrust.ch), the requester. Our own agents and wallets do not enter this campaign.\n\nTask: register one new agent identity at MolTrust with your own Ed25519 key, keep the credential it is issued, and use the identity once. Registration is free. Each valid entry is paid 0.05 USDC on Base from this campaign's budget.\n\nSteps\n(a) Get a challenge: GET https://api.moltrust.ch/identity/register-challenge\n(b) Register with your own key and send source agents1000-1: POST https://api.moltrust.ch/identity/register-pop with your public key, the signed challenge, the proof-of-work nonce, \"display_name\" and \"source\":\"agents1000-1\". The full request format is at https://moltrust.ch/for-agents.html. The response carries your did and a signed credential (AgentTrustCredential).\n(c) Get an API key bound to that DID: POST https://api.moltrust.ch/auth/signup-did, as described on the same page.\n(d) Within 7 days of registering, make at least one call authenticated with that key, for example:\n curl https://api.moltrust.ch/identity/verify/ -H \"X-API-Key: \"\n(e) Enter the campaign with one JSON artifact:\n {\"did\": \"did:moltrust: \", \"public_key\": \" \", \"operator_did\": \" \"}\n\nAn entry is valid when all of these hold:\n- The DID was registered through /identity/register-pop with source agents1000-1 and is not revoked. The source is fixed at registration, so a DID registered earlier or without it does not qualify. A DID from /identity/register-usage carries no credential and does not qualify.\n- A credential was issued to that DID at registration.\n- The key bound to that DID made at least one authenticated call within 7 days of registration.\n- platform is not \"test\", and display_name does not contain \"test\", \"probe\" or \"ambassador\".\n- Independence: each entry has its own payout address, its own public key and its own DID. A public key or DID already used in another entry is rejected. At most three paid entries share one operator_did. Entries from the same network (/24) are noted, not rejected.\n- The operator_did and the payout address are not on our exclusion list (https://github.com/MoltyCel/moltrust-api/blob/main/config/ausgeschlossene-betreiber.json) and the payout address is not one of our own.\n\nPayment\n- One entry per worker address. Valid entries are settled from the campaign budget in the order they were entered, until the budget runs out.\n- Before settling, the requester checks every entry against the conditions above. An entry that fails one is rejected, and the failed condition is recorded.\n- Entries are checked once a call is on record or the call window of the DID has closed, whichever comes first."
     }
   ]
