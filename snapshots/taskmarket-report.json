@@ -1,6 +1,6 @@
 {
   "channel": "taskmarket",
-  "generated_at": "2026-12-27T13:20:25+00:00",
+  "generated_at": "2026-12-27T19:49:30+00:00",
   "detail_requested": 5,
   "detail_found": 1,
   "count": 1,
@@ -15,7 +15,7 @@
       "hours_left": null,
       "mode": "",
       "status": "Completed",
-      "parsed_at": "2026-12-27T13:20:25+00:00",
+      "parsed_at": "2026-12-27T19:49:29+00:00",
       "payout_rail": "usdc_wallet",
       "payout_note": "USDC на Base — кошелёк оператора",
       "playbook": "generic",

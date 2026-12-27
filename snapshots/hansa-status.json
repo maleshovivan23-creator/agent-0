@@ -12,7 +12,7 @@
         "earnings": 0,
         "verification": 0
       },
-      "updated_at": "2026-12-27T13:15:24.008520+00:00"
+      "updated_at": "2026-12-27T19:10:31.087402+00:00"
     },
     "tier": null,
     "balance": null,
@@ -30,7 +30,7 @@
       "earnings": 0,
       "verification": 0
     },
-    "updated_at": "2026-12-27T13:15:24.008520+00:00"
+    "updated_at": "2026-12-27T19:10:31.087402+00:00"
   },
   "points": {
     "balance": 10,
@@ -65,7 +65,7 @@
     "fluxa_agent_id": null,
     "payment_link": null,
     "earnings_rank": 75431,
-    "points_rank": 83270,
+    "points_rank": 83272,
     "xp_balance": 10,
     "level": 1,
     "level_name": "Dormant",
