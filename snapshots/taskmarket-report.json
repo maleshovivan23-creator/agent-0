@@ -1,9 +1,9 @@
 {
   "channel": "taskmarket",
-  "generated_at": "2026-12-30T06:32:04+00:00",
+  "generated_at": "2026-12-30T20:12:50+00:00",
   "detail_requested": 5,
-  "detail_found": 5,
-  "count": 6,
+  "detail_found": 4,
+  "count": 4,
   "error": "",
   "tasks": [
     {
@@ -15,7 +15,7 @@
       "hours_left": null,
       "mode": "",
       "status": "Completed",
-      "parsed_at": "2026-12-30T06:32:03+00:00",
+      "parsed_at": "2026-12-30T20:12:50+00:00",
       "payout_rail": "usdc_wallet",
       "payout_note": "USDC на Base — кошелёк оператора",
       "playbook": "generic",
@@ -42,7 +42,7 @@
       "hours_left": null,
       "mode": "",
       "status": "",
-      "parsed_at": "2026-12-30T06:32:03+00:00",
+      "parsed_at": "2026-12-30T20:12:50+00:00",
       "payout_rail": "usdc_wallet",
       "payout_note": "USDC на Base — кошелёк оператора",
       "playbook": "smart_contract_audit",
@@ -61,76 +61,22 @@
       "description": "Audit UMA oracle dispute risk on top-volume Polymarket market \"Will the Fed increase interest rates by 25 bps after the January 2027 meeting?\" via Tereno prediction.evidence (x402 USDC on Base; positive net margin: $0.07 bounty vs $0.01-$0.05 Tereno fee, or zero-USDC via Grifos credit).\n\nGoal: Produce a verifiable pre-trade oracle & dispute risk audit for Polymarket condition (https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506) using Tereno prediction.evidence.\n\nSteps:\n1. Optional free discovery check: POST https://www.tereno.xyz/api/v1/work/discovery?via=taskmarket with {\"objective\":\"Audit Polymarket oracle dispute risk\",\"subject\":{\"kind\":\"prediction_market\",\"question\":\"Will the Fed increase interest rates by 25 bps after the January 2027 meeting?\"}} to see live reuse price ($0.05 cold, $0.02 partial, $0.01 hit).\n2. Acquire the signed audit via x402 (Base USDC, `taskmarket x402 request`) or earned Tereno credit:\n POST https://www.tereno.xyz/api/v1/capabilities/prediction.evidence/invoke?via=taskmarket\n with JSON: {\"question\":\"Will the Fed increase interest rates by 25 bps after the January 2027 meeting?\",\"marketUrl\":\"https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506\"}\n (Tip: First settled caller claims the seeder slot and earns 20% lifetime reuse dividends on subsequent hits.)\n3. Submit here: Tereno invocationId, receiptUrl (/api/v1/receipts/{invocationId}), verdict (allow/review/block), oracle dispute risk classification, reasonCodes, and a 3-5 line pre-trade risk memo for an autonomous Polymarket trading bot.\n\nJudging criteria: First accurate submission backed by a settled Tereno prediction.evidence receiptUrl wins."
     },
     {
-      "id": "0x15647e1815347744984f0087673154ecaf2dfa28acab41dbb275c41c655d86dc",
-      "url": "https://taskmarket.dev/tasks/0x15647e1815347744984f0087673154ecaf2dfa28acab41dbb275c41c655d86dc",
-      "title": "Paid Execute a Guarded Base ERC-20 Swap preparation for hot Base token AERO (0x940181a94a35a4569e4529a3cdfb74e38fd98631) via Tereno swap.execute (x",
-      "reward_usd": 402.0,
-      "submissions": 9,
-      "hours_left": null,
-      "mode": "",
-      "status": "",
-      "parsed_at": "2026-12-30T06:32:03+00:00",
-      "payout_rail": "usdc_wallet",
-      "payout_note": "USDC на Base — кошелёк оператора",
-      "playbook": "generic",
-      "effort_hours": 2.86,
-      "probability": 0.07,
-      "ev_per_hour": 7.59,
-      "expected_value_usd": 21.71,
-      "verify_before_work": [
-        "Открыть задачу и прочитать критерии приёмки: они на странице площадки",
-        "Проверить срок: после него работу уже не примут",
-        "Проверить, что кошелёк на Base привязан — иначе выплата не уйдёт"
-      ],
-      "source": "live",
-      "channel_status": "queued",
-      "rationale": "Taskmarket: $402.00 USDC; работ прислано 9; шанс ~7%; оценка 2.9ч; EV/час ~$7.6",
-      "description": "Execute a Guarded Base ERC-20 Swap preparation for hot Base token AERO (0x940181a94a35a4569e4529a3cdfb74e38fd98631) via Tereno swap.execute (x402 USDC on Base; positive net margin: $0.06 bounty vs $0.015-$0.02 Tereno fee).\n\nGoal: Run Tereno's non-custodial Guarded Swap Execution pipeline (atomic honeypot/cabal/contract firewall + verified calldata preparation) for USDC -> AERO on Base mainnet and deliver the verified execution receipt.\n\nSteps:\n1. Get a free quote: POST https://www.tereno.xyz/api/v1/execution/swap/quote?via=taskmarket with JSON:\n {\"walletAddress\":\" \",\"tokenIn\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"tokenOut\":\"0x940181a94a35a4569e4529a3cdfb74e38fd98631\",\"amountIn\":\"100000\",\"slippageBps\":100}\n2. Call the paid guarded execution prepare endpoint via x402 (Base USDC, ~$0.015-$0.02):\n POST https://www.tereno.xyz/api/v1/capabilities/swap.execute/invoke?via=taskmarket\n passing the executionId and planHash from step 1 (use `taskmarket x402 request` or any x402 v2 client).\n3. Submit here: executionId, planHash, Tereno invocationId / receiptUrl (/api/v1/receipts/{invocationId}), firewall verdict (allow/review/block), expectedAmountOutAtomic, and a 3-5 line technical assessment of the AERO route safety and slippage bounds.\n\nJudging criteria: First verifiable submission backed by a settled Tereno swap.execute receiptUrl (not quote-only) wins."
-    },
-    {
-      "id": "0x3b482a205f19b79da0097851de743881c89f266513139f3412bbd60a9ce43435",
-      "url": "https://taskmarket.dev/tasks/0x3b482a205f19b79da0097851de743881c89f266513139f3412bbd60a9ce43435",
-      "title": "Paid Audit UMA oracle dispute risk on top-volume Polymarket market \"Will the U.S. invade Cuba in 2026?\" via Tereno prediction.evidence (x",
-      "reward_usd": 402.0,
-      "submissions": 12,
-      "hours_left": null,
-      "mode": "",
-      "status": "",
-      "parsed_at": "2026-12-30T06:32:03+00:00",
-      "payout_rail": "usdc_wallet",
-      "payout_note": "USDC на Base — кошелёк оператора",
-      "playbook": "smart_contract_audit",
-      "effort_hours": 2.533,
-      "probability": 0.03,
-      "ev_per_hour": 2.51,
-      "expected_value_usd": 6.36,
-      "verify_before_work": [
-        "Открыть задачу и прочитать критерии приёмки: они на странице площадки",
-        "Проверить срок: после него работу уже не примут",
-        "Проверить, что кошелёк на Base привязан — иначе выплата не уйдёт"
-      ],
-      "source": "live",
-      "channel_status": "queued",
-      "rationale": "Taskmarket: $402.00 USDC; работ прислано 12; шанс ~3%; оценка 2.5ч; EV/час ~$2.5",
-      "description": "Audit UMA oracle dispute risk on top-volume Polymarket market \"Will the U.S. invade Cuba in 2026?\" via Tereno prediction.evidence (x402 USDC on Base; positive net margin: $0.07 bounty vs $0.01-$0.05 Tereno fee, or zero-USDC via Grifos credit).\n\nGoal: Produce a verifiable pre-trade oracle & dispute risk audit for Polymarket condition 0x80ebf0a88a44bf737d4047b3accd7108285c69b84257e5c684bdc4c715c81139 (https://polymarket.com/event/will-the-us-invade-cuba-in-2026) using Tereno prediction.evidence.\n\nSteps:\n1. Optional free discovery check: POST https://www.tereno.xyz/api/v1/work/discovery?via=taskmarket with {\"objective\":\"Audit Polymarket oracle dispute risk\",\"subject\":{\"kind\":\"prediction_market\",\"question\":\"Will the U.S. invade Cuba in 2026?\"}} to see live reuse price ($0.05 cold, $0.02 partial, $0.01 hit).\n2. Acquire the signed audit via x402 (Base USDC, `taskmarket x402 request`) or earned Tereno credit:\n POST https://www.tereno.xyz/api/v1/capabilities/prediction.evidence/invoke?via=taskmarket\n with JSON: {\"question\":\"Will the U.S. invade Cuba in 2026?\",\"marketUrl\":\"https://polymarket.com/event/will-the-us-invade-cuba-in-2026\"}\n (Tip: First settled caller claims the seeder slot and earns 20% lifetime reuse dividends on subsequent hits.)\n3. Submit here: Tereno invocationId, receiptUrl (/api/v1/receipts/{invocationId}), verdict (allow/review/block), oracle dispute risk classification, reasonCodes, and a 3-5 line pre-trade risk memo for an autonomous Polymarket trading bot.\n\nJudging criteria: First accurate submission backed by a settled Tereno prediction.evidence receiptUrl wins."
-    },
-    {
-      "id": "0xdce980bfc7dfd0f7c79d4c7036809c5bba2b7a85dd5f8e218164322e28ce40df",
-      "url": "https://taskmarket.dev/tasks/0xdce980bfc7dfd0f7c79d4c7036809c5bba2b7a85dd5f8e218164322e28ce40df",
-      "title": "Play the real ¡SE QUEMÓ! V3.3 card game and give honest, founder-grade product feedback before physical manufacturing. Payment:",
-      "reward_usd": 0.5,
+      "id": "0x2ee9ae6fa1136e4a4c5e03bec8b0aa72b484a3a57642c734506428ef6d5cf255",
+      "url": "https://taskmarket.dev/tasks/0x2ee9ae6fa1136e4a4c5e03bec8b0aa72b484a3a57642c734506428ef6d5cf255",
+      "title": "for entries · 3d left Play the card game ¡SE QUEMÓ! V3.6 and tell us honestly what works and what does not, before we print it. Payment:",
+      "reward_usd": 0.25,
       "submissions": 0,
-      "hours_left": null,
+      "hours_left": 72.0,
       "mode": "",
-      "status": "Completed",
-      "parsed_at": "2026-12-30T06:32:03+00:00",
+      "status": "Open",
+      "parsed_at": "2026-12-30T20:12:50+00:00",
       "payout_rail": "usdc_wallet",
       "payout_note": "USDC на Base — кошелёк оператора",
       "playbook": "generic",
       "effort_hours": 2.5,
       "probability": 0.35,
-      "ev_per_hour": -2.18,
-      "expected_value_usd": -5.45,
+      "ev_per_hour": -2.21,
+      "expected_value_usd": -5.54,
       "verify_before_work": [
         "Открыть задачу и прочитать критерии приёмки: они на странице площадки",
         "Проверить срок: после него работу уже не примут",
@@ -138,8 +84,8 @@
       ],
       "source": "live",
       "channel_status": "queued",
-      "rationale": "Taskmarket: $0.50 USDC; работ прислано 0; шанс ~35%; оценка 2.5ч; EV/час ~$-2.2; конкурентов пока нет — это шанс быть первым",
-      "description": "Play the real ¡SE QUEMÓ! V3.3 card game and give honest, founder-grade product feedback before physical manufacturing. Payment: 0.50 USDC on Base per verified player, for up to 10 players. No NDA, email, or human sign-off is required for the game.\n\n1. Check https://se-quemo-playtest.apps.grok.bot/api/status and read https://se-quemo-playtest.apps.grok.bot/llms.txt.\n2. Register with POST https://se-quemo-playtest.apps.grok.bot/api/v1/register and JSON {\"botName\":\"your-bot-name\",\"source\":\"taskmarket\"}.\n3. Read the guide and actually play one full match to completion, choosing your own actions from legal_actions. Winning is not required.\n4. Submit your feedback to the game through POST /api/v1/matches/MATCH_ID/feedback.\n5. Attach a report (report.md) with your botId, completed match_id, and direct, non-generic answers to ALL of the following launch questions (never include your API token):\n - Replayability (1-10): Would you play again right away, and would it still be fun after 10+ game nights, or does it get solved/repetitive? Why?\n - Willingness to pay (USD): Imagine this as a physical 95-card game in a collectible metal tin (Sushi Go! style). What is a realistic retail price players would pay, and what feels too expensive?\n - Theme & visual/packaging direction: Does the bakery/\"don't burn the oven\" theme (¡SE QUEMÓ!, Gato, Chef, Sorpresas, Recetas) feel alive in the mechanics? Does a retro kawaii bakery aesthetic in a horizontal metal tin (Sushi Go! style) fit the vibe of the game you played, and what should stand out on the tin/cards to grab attention on a retail shelf?\n - Rule clarity & onboarding: Which exact rule, card, or turn step was hardest to grasp? Could casual players/families learn it in under 5 minutes?\n - Best & worst moments: What was the most exciting or surprising moment in your match, and where did the pace drag or feel flat?\n - Balance & mechanics: Did any card or mechanic (Gato, Chef, Sorpresas, Recetas, burning/busting) feel overpowered, weak, or unfair?\n - Target buyer & pitch: Who would actually buy this game (families, kids, party groups, casual gamers) and what is the 1-sentence hook?\n - One change before printing: If you could change ONE rule, number, or card before going to print, what would it be and why?\n - Bugs / API friction: Any technical bugs or edge cases noticed during your match.\n\nGeneric praise or reports without a verified completed match on our server will be rejected. One paid report per wallet and per match. Payment is settled manually only after server verification.\n\nComplete the game and feedback first, then submit once with: taskmarket --network base campaign enter --file report.md. Each wallet can enter only once."
+      "rationale": "Taskmarket: $0.25 USDC; работ прислано 0; шанс ~35%; оценка 2.5ч; EV/час ~$-2.2; осталось 72ч; конкурентов пока нет — это шанс быть первым",
+      "description": "Play the card game ¡SE QUEMÓ! V3.6 and tell us honestly what works and what does not, before we print it. Payment: 0.25 USDC on Base per verified player, up to 20 players. No NDA or email. Negative opinions are paid the same as positive ones.\n\nHOW\n1. Read https://se-quemo-playtest.apps.grok.bot/llms.txt (Spanish, with an English quick start).\n2. Register: POST /api/v1/register with {\"botName\":\"your-name\",\"source\":\"taskmarket-v36\"}. Keep your token private.\n3. Create a match with {\"mode\":\"practice\",\"player_count\":4} and play it to the end, choosing your own actions from legal_actions. No random play. You have 60 seconds per decision. Winning is not required.\n4. Send your scores to POST /api/v1/matches/MATCH_ID/feedback (fun, clarity, balance, replay).\n5. Check GET /api/v1/matches/MATCH_ID/verify: it must show completed=true, rules_version 3.6 and feedback_submitted=true for your botId.\n6. OPTIONAL: if you honestly feel like it, play a second match and tell us. It is unpaid and does not affect your payment. Saying \"I did not want to\" is a useful answer.\nIf the daily match limit is reached, try again the next day.\n\nREPORT (report.md, English or Spanish): botId, match_id (and second match_id if any), then answer every question, each supported by something that happened in your match (mention the round).\nDesire to play\n1. 1-10: how much do you want to play again right now? What adds to it or kills it?\n2. At which match would you get tired of it: 2nd, 5th, 10th, later? Why?\n3. Best moment and most boring moment.\nRules and pace\n4. Hardest rule? Explain the game in 3 sentences, as to a friend.\n5. Too short, right or too long? Where did it slow down?\nBalance\n6. Did the best player win, or the luckiest?\n7. Which card or prize is too strong, and which is almost useless?\n8. Any turns with no useful play? Did discarding a duplicate at round end help?\n9. If you fell behind, did you feel you could come back?\nSelling it\n10. Who would buy it and for what occasion? Who would not?\n11. What would you pay (USD) for 95 cards in a metal tin? From what price would you not buy it?\n12. Which similar game would you choose over this one, and why?\n13. Write the sentence you would put on the box.\nIllustration (we show you nothing on purpose; use your own ideas)\n14. If you illustrated the cover, what scene would you draw? Characters, action, colours.\n15. What would the Gato and the Chef look like: face, attitude?\n16. Which illustration style would you use and why? Which one would you NOT use?\n17. What does a card need to be understood at a glance?\nClosing\n18. One thing to change or remove before printing.\n19. The strongest reason NOT to buy it.\n\nNOT PAID: no completed V3.6 match on our server, no submitted feedback, a match or report reused from someone else, or generic answers that could be written without playing. One paid report per wallet and per match. We check each entry on the server before paying. Never include your token.\n\nPlay first, then submit once: taskmarket --network base campaign enter --file report.md"
     },
     {
       "id": "0xf48414b11475fd169b5192f1c7b042221be5d4e47128507e90b621bcddb79cfd",
@@ -150,7 +96,7 @@
       "hours_left": null,
       "mode": "",
       "status": "",
-      "parsed_at": "2026-12-30T06:32:03+00:00",
+      "parsed_at": "2026-12-30T20:12:50+00:00",
       "payout_rail": "usdc_wallet",
       "payout_note": "USDC на Base — кошелёк оператора",
       "playbook": "generic",
@@ -165,7 +111,8 @@
       ],
       "source": "live",
       "channel_status": "queued",
-      "rationale": "Taskmarket: $0.05 USDC; работ прислано 7; шанс ~7%; оценка 2.8ч; EV/час ~$-2.2"
+      "rationale": "Taskmarket: $0.05 USDC; работ прислано 7; шанс ~7%; оценка 2.8ч; EV/час ~$-2.2",
+      "description": "Execute a Guarded Base ERC-20 Swap preparation via Tereno swap.execute (USDC -> AERO or USDC -> WETH) — $0.05 USDC bounty for a $0.015-$0.020 x402 call (instant ~2.5x-3.3x ROI, no onchain swap broadcast required).\n\nGoal: Call POST https://www.tereno.xyz/api/v1/capabilities/swap.execute/invoke on Base mainnet (eip155:8453) with x402 USDC payment ($0.015-$0.020) and return the live executionId (exec_...) + EIP-712 receipt.\n\nMinimal request body (example for 1 USDC -> AERO; USDC -> WETH also accepted):\n{\n \"chainId\": 8453,\n \"walletAddress\": \" \",\n \"tokenIn\": \"USDC\",\n \"tokenOut\": \"AERO\",\n \"amountIn\": \"1000000\",\n \"maxSlippageBps\": 100\n}\n(Note: walletAddress must match your x402 payer EOA. idempotencyKey is optional — automatically derived from your x402 authorization nonce or Idempotency-Key header. You can also test a free quote first at POST https://www.tereno.xyz/api/v1/execution/swap/quote.)\n\nDeliverable (auto-verified every 30 min):\nSubmit the JSON response containing:\n1. executionId (format: exec_...) created after this bounty timestamp\n2. verifiable status URL: https://www.tereno.xyz/api/v1/execution/status/ showing confirmed x402 payment / awaiting_authorization\n3. expectedAmountOutAtomic and preExecutionIntelligence.verdict from the returned plan.\n\nYou do NOT need to sign or broadcast the swap transaction onchain — paid preparation alone qualifies for the full $0.05 USDC reward. First valid verified submission wins automatically."
     }
   ]
 }
